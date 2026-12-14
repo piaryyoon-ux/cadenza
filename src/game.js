@@ -126,6 +126,10 @@ export class Game {
     this.ui.setScore(this.run.score);
     this.ui.clearBoard(this.ui.boardEl);
     this.ui.judge(`Bow`, false);
+    this.ui.tip('');
+    if (!this.encore && this.run.index === 0) {
+      this.ui.tip('Tap as the ring closes  ·  hold to guard  ·  shift to step back', 11000);
+    }
 
     SFX.startSong(def);
   }
@@ -343,6 +347,7 @@ export class Game {
   endDuel(win) {
     if (this.state !== 'duel') return;
     SFX.stopSong();
+    this.ui.tip('');
     this.world.hideTelegraph();
     this.finishing = false;
     const d = this.duel;

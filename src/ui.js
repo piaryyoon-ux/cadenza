@@ -155,6 +155,16 @@ export class UI {
     this.judgeTimer = 0.8;
   }
 
+  tip(text, ms = 0) {
+    const el = $('hud-tip');
+    if (!el) return;
+    if (!text) { el.classList.remove('on'); return; }
+    el.textContent = text;
+    el.classList.add('on');
+    clearTimeout(this._tipT);
+    if (ms > 0) this._tipT = setTimeout(() => el.classList.remove('on'), ms);
+  }
+
   flash(color = 'white', power = 0.35) {
     this.flashColor = color;
     this.flashPower = Math.max(this.flashPower, power);

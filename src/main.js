@@ -129,6 +129,7 @@ function boot0() {
     onSway: (v) => { settings.sway = v; saveSettings(); world.setSway(v); },
   });
   platform = new Platform();
+  window.__cadenza.sfx = SFX;
   game = new Game({ world, ui, platform });
   window.__cadenza.game = game;
   window.__cadenza.world = world;

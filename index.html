@@ -63,6 +63,8 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
 .pip.gone{background:rgba(168,205,255,.12)}
 
 .judge-layer{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);pointer-events:none;text-align:center}
+.tip{position:absolute;left:50%;bottom:10.5%;transform:translateX(-50%);pointer-events:none;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(240,234,222,.62);text-align:center;opacity:0;transition:opacity .6s ease;white-space:nowrap}
+.tip.on{opacity:1}
 .center-hud{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .18s}
 .center-hud.on{opacity:1}
 .combo{font-family:var(--serif);font-size:clamp(38px,6vw,74px);line-height:.9;letter-spacing:.02em;color:var(--paper);text-shadow:0 0 28px rgba(168,205,255,.35)}
@@ -174,6 +176,8 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
   <div class="judge-layer">
     <div class="judge" id="hud-judge">Perfect</div>
   </div>
+
+  <div class="tip" id="hud-tip"></div>
 
   <div class="hud" id="hud-bottom">
     <div class="hud-row hud-bottom">
