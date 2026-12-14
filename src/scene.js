@@ -1,6 +1,6 @@
 // Cadenza — the pavilion, the duelists, the light. All geometry is generated here.
 import * as THREE from 'three';
-import { SFX } from './audio.js?v=22';
+import { SFX } from './audio.js?v=23';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -302,7 +302,7 @@ export class World {
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false,
     }));
     moon.scale.set(30, 30, 1);
-    moon.position.set(-15, 11.5, -66);
+    moon.position.set(-9, 12, -66);
     this.scene.add(moon);
     this.moon = moon;
 
@@ -310,7 +310,7 @@ export class World {
       new THREE.CircleGeometry(3.5, 64),
       new THREE.MeshBasicMaterial({ color: 0xf6f8ff, fog: false })
     );
-    disc.position.set(-15, 11.5, -66.5);
+    disc.position.set(-9, 12, -66.5);
     this.scene.add(disc);
     this.moonDisc = disc;
 
@@ -455,10 +455,8 @@ export class World {
     this.oRoot.add(shl);
 
     // sash
-    const sash = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 8, 24), new THREE.MeshStandardMaterial({ color: 0x7a2f1c, roughness: 0.7, emissive: 0x2a0c05, emissiveIntensity: 0.6 }));
-    sash.rotation.x = Math.PI / 2;
-    sash.position.y = 1.2;
-    sash.scale.set(1, 0.8, 1);
+    const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.39, 0.07, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0x6d2a1a, roughness: 0.75, emissive: 0x240a04, emissiveIntensity: 0.5, side: THREE.DoubleSide }));
+    sash.position.y = 1.22;
     this.oRoot.add(sash);
 
     // head and mask
@@ -511,16 +509,20 @@ export class World {
     this.oBlade.position.set(0.5, 1.52, 0.12);
     this.oRoot.add(this.oBlade);
 
-    const rArm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.52, 10), armMat);
-    rArm.position.y = -0.16;
+    const rArm = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 0.72, 10), armMat);
+    rArm.position.y = -0.24;
     this.oBlade.add(rArm);
 
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xdfe8fa, roughness: 0.22, metalness: 0.95, emissive: 0x4a5c8c, emissiveIntensity: 0.8 });
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.042, 1.34, 0.014), steelMat);
-    blade.position.y = 0.62;
+    const handM = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), clothDeep);
+    handM.position.y = 0.05;
+    this.oBlade.add(handM);
+
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xc6d2e6, roughness: 0.24, metalness: 0.95, emissive: 0x38466e, emissiveIntensity: 0.65 });
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.036, 1.16, 0.013), steelMat);
+    blade.position.y = 0.58;
     this.oBlade.add(blade);
-    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.007, 1.34, 0.018), new THREE.MeshBasicMaterial({ color: 0xe8f2ff }));
-    edge.position.set(0.021, 0.62, 0);
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.006, 1.16, 0.017), new THREE.MeshBasicMaterial({ color: 0xc3d6ee }));
+    edge.position.set(0.019, 0.58, 0);
     this.oBlade.add(edge);
     const guardM = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.024, 0.055), new THREE.MeshStandardMaterial({ color: 0x9a7844, metalness: 1, roughness: 0.32 }));
     guardM.position.y = 0.005;
@@ -533,12 +535,12 @@ export class World {
       map: axial(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.5, color: 0xbfd8ff,
     }));
     tip.scale.set(0.5, 0.5, 1);
-    tip.position.set(0, 1.3, 0);
+    tip.position.set(0, 1.16, 0);
     this.oBlade.add(tip);
     this.bladeTip = tip;
 
-    this.oBlade.rotation.z = 0.9;
-    this.oBlade.rotation.x = 0.12;
+    this.oBlade.rotation.z = 0.42;
+    this.oBlade.rotation.x = 0.22;
 
     // cape ribbons
     this.capes = [];
