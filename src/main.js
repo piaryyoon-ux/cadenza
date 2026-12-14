@@ -1,9 +1,9 @@
 // Cadenza — bootstrap, input, and the frame loop.
-import { SFX } from './audio.js?v=25';
-import { World } from './scene.js?v=25';
-import { UI } from './ui.js?v=25';
-import { Game } from './game.js?v=25';
-import { Platform } from './sdk.js?v=25';
+import { SFX } from './audio.js?v=26';
+import { World } from './scene.js?v=26';
+import { UI } from './ui.js?v=26';
+import { Game } from './game.js?v=26';
+import { Platform } from './sdk.js?v=26';
 
 const BEST_KEY = 'cadenza.best.v1';
 const SET_KEY = 'cadenza.settings.v1';
@@ -133,12 +133,6 @@ function boot0() {
   game = new Game({ world, ui, platform });
   window.__cadenza.game = game;
   window.__cadenza.world = world;
-  // temporary self-test harness (removed before release)
-  try {
-    const q = new URLSearchParams(location.search);
-    window.__cadenza.game.auto = q.get('selftest') === '1';
-    if (q.get('stage')) window.__cadenza.startAt = Number(q.get('stage'));
-  } catch (e) { /* ignore */ }
 
   // settings → UI controls
   const volEl = document.getElementById('set-volume');

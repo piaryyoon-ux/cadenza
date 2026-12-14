@@ -201,8 +201,11 @@ export class UI {
     const g = $('res-grade');
     g.textContent = d.grade;
     g.classList.toggle('s', d.grade === 'S');
+    const sc = $('res-score');
+    if (sc) sc.textContent = d.score ? `${Math.round(d.score).toLocaleString('en-US')} points` : '';
     $('res-perfect').textContent = d.perfect;
-    $('res-good').textContent = d.guard;
+    $('res-good').textContent = d.answered;
+    $('res-guard').textContent = d.guard;
     $('res-miss').textContent = d.miss;
     $('res-chain').textContent = d.bestChain;
     $('res-btns').style.display = '';

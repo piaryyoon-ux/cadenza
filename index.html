@@ -106,7 +106,8 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
 
 .grade-big{font-family:var(--serif);font-size:clamp(86px,16vw,168px);line-height:.82;font-weight:300;letter-spacing:.02em;margin:0;color:var(--paper)}
 .grade-big.s{color:#ffe3a8;text-shadow:0 0 60px rgba(255,203,120,.5)}
-.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:620px;margin:28px auto 22px;width:100%}
+.stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:660px;margin:22px auto 22px;width:100%}
+.res-score{font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);letter-spacing:.24em;color:var(--mute);margin-top:14px}
 .stat{border-top:1px solid rgba(240,234,222,.16);padding-top:10px}
 .stat b{display:block;font-family:var(--serif);font-size:clamp(19px,2.4vw,26px);font-weight:400;letter-spacing:.02em}
 .stat span{display:block;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:5px}
@@ -241,9 +242,11 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
     <div class="panel">
       <div class="intro-ep" id="res-ep">Duel I cleared</div>
       <h2 class="grade-big" id="res-grade">S</h2>
+      <div class="res-score" id="res-score"></div>
       <div class="stat-grid">
         <div class="stat"><b id="res-perfect">0</b><span>Perfect</span></div>
-        <div class="stat"><b id="res-good">0</b><span>Guarded</span></div>
+        <div class="stat"><b id="res-good">0</b><span>Answered</span></div>
+        <div class="stat"><b id="res-guard">0</b><span>Guarded</span></div>
         <div class="stat"><b id="res-miss">0</b><span>Struck</span></div>
         <div class="stat"><b id="res-chain">0</b><span>Best chain</span></div>
       </div>
@@ -297,6 +300,6 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-ac
   }
 }
 </script>
-<script type="module" src="./src/main.js?v=25"></script>
+<script type="module" src="./src/main.js?v=26"></script>
 </body>
 </html>

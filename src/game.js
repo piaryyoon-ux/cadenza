@@ -1,7 +1,7 @@
 // Cadenza — the duel: judgment, chain, composure, and the run around them.
-import { SFX } from './audio.js?v=25';
-import { STAGES, LEAD, encoreStage } from './data.js?v=25';
-import { roman } from './ui.js?v=25';
+import { SFX } from './audio.js?v=26';
+import { STAGES, LEAD, encoreStage } from './data.js?v=26';
+import { roman } from './ui.js?v=26';
 
 const W_PERFECT = 0.058;
 const W_GOOD = 0.135;
@@ -352,7 +352,7 @@ export class Game {
     this.finishing = false;
     const d = this.duel;
     const answered = d.perfect + d.good + d.blocked + d.miss;
-    const acc = answered ? d.perfect / Math.max(1, d.perfect + d.good + d.miss) : 0;
+    const acc = (d.perfect + d.good * 0.6) / Math.max(1, d.perfect + d.good + d.miss);
 
     if (!win) {
       this.state = 'over';
@@ -362,12 +362,13 @@ export class Game {
         : `You fell to ${this.def.name}, duel ${roman(this.run.index + 1)}.`;
       this.ui.over({ score: this.run.score, line });
       this.platform.submitScore(this.run.score);
+      this.saveBest();
       this.platform.track('duel_end', { result: 'lost', stage: this.run.index + 1 });
       this.loadBoard(this.ui.overBoardEl);
       return;
     }
 
-    const grade = acc >= 0.9 ? 'S' : acc >= 0.75 ? 'A' : acc >= 0.55 ? 'B' : 'C';
+    const grade = acc >= 0.85 ? 'S' : acc >= 0.7 ? 'A' : acc >= 0.5 ? 'B' : 'C';
     const clearBonus = 1000 + (this.encore ? 600 + this.run.wave * 300 : this.run.index * 250);
     const gradeBonus = grade === 'S' ? 1500 : grade === 'A' ? 900 : grade === 'B' ? 400 : 100;
     const emberBonus = d.embers * 400;
@@ -378,19 +379,28 @@ export class Game {
     this.ui.hud(false);
     this.ui.setScore(this.run.score);
     this.ui.result({
-      index: this.run.index, grade, encore: this.encore, wave: this.run.wave,
-      perfect: d.perfect, guard: d.blocked, miss: d.miss, bestChain: d.bestChain,
+      index: this.run.index, grade, encore: this.encore, wave: this.run.wave, score: this.run.score,
+      perfect: d.perfect, answered: d.good, guard: d.blocked, miss: d.miss, bestChain: d.bestChain,
     });
     const nextBtn = document.querySelector('#res-btns [data-act="next"]');
     if (nextBtn) nextBtn.textContent = this.encore ? 'Deeper' : this.run.index >= STAGES.length - 1 ? 'Enter the Encore' : 'Next duel';
 
     this.platform.submitScore(this.run.score);
+    this.saveBest();
     this.platform.track('duel_end', { result: 'won', stage: this.encore ? 0 : this.run.index + 1, chain: d.bestChain });
     if (d.embers === MAX_EMBERS) this.platform.unlock('no_ember_lost');
     if (!this.encore) this.platform.unlock('first_duel');
     if (!this.encore && this.run.index === STAGES.length - 1) this.platform.unlock('all_five');
     if (this.encore && this.run.wave >= 4) this.platform.unlock('encore_5');
     this.loadBoard(this.ui.boardEl);
+  }
+
+  saveBest() {
+    try {
+      const key = 'cadenza.best.v1';
+      const b = Number(localStorage.getItem(key) || 0) || 0;
+      if (this.run.score > b) localStorage.setItem(key, String(Math.round(this.run.score)));
+    } catch (e) { /* storage may be blocked */ }
   }
 
   async loadBoard(el) {
@@ -455,7 +465,6 @@ export class Game {
   // ---------------------------------------------------------------- loop
   update(dt) {
     this.processEvents();
-    if (this.auto) this.autoAnswer();
     const d = this.duel;
     if (this.state === 'duel' && d) {
       // hold-to-guard
@@ -474,16 +483,6 @@ export class Game {
       this.ui.setHp(d.hp / d.maxHp);
     }
     this.ui.update(dt);
-  }
-
-  // ---------------------------------------------------------------- self test
-  autoAnswer() {
-    if (this.state !== 'duel' || this.finishing) return;
-    const t = this.judgeTime();
-    for (const rec of this.pending) {
-      if (rec.result) continue;
-      if (t >= rec.t - 0.11 && t < rec.t + 0.11) { this.lastAuto = rec.t; this.tap(); return; }
-    }
   }
 
   // ---------------------------------------------------------------- pause
