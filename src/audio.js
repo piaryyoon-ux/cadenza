@@ -90,7 +90,7 @@ export class Sound {
   now() { return this.ctx ? this.ctx.currentTime : 0; }
 
   // Audio time at which the player actually hears what is playing now.
-  heardNow() { return this.now() - this._outLatency; }
+  heardNow() { return this.now() - (this._outLatency || 0.015); }
 
   setVolume(v) {
     this.volume = clamp(v, 0, 1);
@@ -330,6 +330,7 @@ export class Sound {
   // ---------------- score ----------------
   startSong(def) {
     if (!this.ready) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     this.stopSong();
     this.song = def;
     this.stepDur = 60 / def.bpm / 4;

@@ -161,6 +161,7 @@ export class World {
     const camera = new THREE.PerspectiveCamera(58, 1, 0.05, 400);
     camera.position.set(0, 1.58, 0.25);
     this.camera = camera;
+    scene.add(camera); // the first-person blade hangs off the camera, so it must be in the graph
 
     this.baseCamPos = new THREE.Vector3(0, 1.58, 0.25);
     this.baseCamLook = new THREE.Vector3(0, 1.6, -3.2);
@@ -744,6 +745,10 @@ export class World {
       const now = SFX.now();
       const span = Math.max(0.08, this.teleTo - this.teleFrom);
       const p = clamp((now - this.teleFrom) / span, 0, 1);
+      if (now > this.teleTo + 0.09) {
+        this.tele.visible = false;
+        this.teleInner.visible = false;
+      }
       const shrink = 2.9 - 2.48 * ease(p);
       this.tele.scale.setScalar(shrink);
       this.teleInner.scale.setScalar(shrink * 0.62);

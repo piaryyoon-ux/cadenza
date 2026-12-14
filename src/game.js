@@ -152,17 +152,21 @@ export class Game {
       if (this.pattern2) { this.buildSchedule(this.pattern2); this.pattern2 = null; }
     }
     const sch = this.schedule;
-    const live = (st) => !(this.pass === 0 && st.pos < 16) && !this.finishing;
+    const resolveLive = (st) => !(this.pass === 0 && st.pos < 16) && !this.finishing;
 
     for (const st of sch.announces[ls]) {
-      if (!live(st)) continue;
-      const at = time;
-      const strikeTime = at + st.lead * SFX.stepDuration;
-      this.pushEvent({ at, type: 'announce', strike: st, strikeTime });
+      const wrap = ls > st.pos ? 1 : 0;
+      const targetPass = this.pass + wrap;
+      if ((targetPass === 0 && st.pos < 16) || this.finishing) continue;
+      const strikeTime = time + st.lead * SFX.stepDuration;
+      this.pushEvent({ at: time, type: 'announce', strike: st, strikeTime });
     }
     for (const st of sch.resolves[ls]) {
-      if (!live(st)) continue;
+      if (!resolveLive(st)) continue;
       this.pushEvent({ at: time, type: 'resolve', strike: st, strikeTime: time });
+    }
+    if (ls % 4 === 0 && !this.finishing) {
+      this.pushEvent({ at: time, type: 'beat', strong: ls === 0 ? 1.6 : 1 });
     }
   }
 
@@ -174,6 +178,7 @@ export class Game {
       const e = this.events.shift();
       if (e.type === 'announce') this.onAnnounce(e);
       else if (e.type === 'resolve') this.onResolve(e);
+      else if (e.type === 'beat') this.world.beat(e.strong || 1);
       else if (e.type === 'settle') this.settle(e.record);
       else if (e.type === 'end') this.endDuel(e.win);
     }
@@ -194,8 +199,13 @@ export class Game {
 
   onResolve(e) {
     if (this.state !== 'duel') return;
+    if (e.strike.kind === 'feint') {
+      this.world.pose('idle');
+      this.world.swing = 0.2;
+      SFX.whiff(SFX.now());
+      return;
+    }
     this.world.resolveStrike({ dir: e.strike.dir, kind: e.strike.kind });
-    this.world.hideTelegraph();
   }
 
   // ---------------------------------------------------------------- judgment

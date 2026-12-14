@@ -94,12 +94,15 @@ export class UI {
 
   setHp(frac, instant = false) {
     const f = Math.max(0, Math.min(1, frac));
+    if (!instant && this._lastHp !== undefined && Math.abs(this._lastHp - f) < 0.0005) return;
+    this._lastHp = f;
     const fill = $('hp-fill');
     const ghost = $('hp-ghost');
     fill.style.transform = `scaleX(${f})`;
     $('hud-hpnum').textContent = `${Math.ceil(f * 100)}%`;
-    if (instant) ghost.style.transform = `scaleX(${f})`;
-    else setTimeout(() => { ghost.style.transform = `scaleX(${f})`; }, 30);
+    if (instant) { ghost.style.transform = `scaleX(${f})`; return; }
+    clearTimeout(this._ghostT);
+    this._ghostT = setTimeout(() => { ghost.style.transform = `scaleX(${f})`; }, 40);
   }
 
   setScore(n) {
@@ -178,8 +181,8 @@ export class UI {
   intro({ index, total, name, epithet, line }) {
     $('intro-ep').textContent = `Duel ${roman(index + 1)} of ${roman(total)}`;
     $('intro-name').textContent = name;
+    $('intro-sub').textContent = epithet || '';
     $('intro-line').textContent = `“${line}”`;
-    $('intro-ep').dataset.ep = epithet;
     this.show('intro');
   }
 
