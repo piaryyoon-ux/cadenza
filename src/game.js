@@ -477,7 +477,7 @@ export class Game {
     const t = this.judgeTime();
     for (const rec of this.pending) {
       if (rec.result) continue;
-      if (t >= rec.t - 0.045 && t < rec.t + 0.045) { this.lastAuto = rec.t; this.tap(); return; }
+      if (t >= rec.t - 0.11 && t < rec.t + 0.11) { this.lastAuto = rec.t; this.tap(); return; }
     }
   }
 
