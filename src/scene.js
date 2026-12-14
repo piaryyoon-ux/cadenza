@@ -427,6 +427,8 @@ export class World {
 
     const cloth = rimMaterial(0x080c18, 0x8fa4ff, 1.5, 1.5);
     const clothDeep = rimMaterial(0x05070f, 0x5566b8, 1.8, 1.4);
+    this.clothMat = cloth;
+    this.clothDeepMat = clothDeep;
 
     const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.22, 1.72, 24, 1, true), cloth);
     robe.position.y = 0.86;
@@ -459,6 +461,15 @@ export class World {
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), clothDeep);
     head.scale.set(1, 1.1, 0.95);
     this.oHead.add(head);
+
+    // the traveller's hat: the silhouette everyone remembers
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.24, 26, 1, true), cloth);
+    hat.position.y = 0.26;
+    this.oHead.add(hat);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.52, 0.026, 26), clothDeep);
+    brim.position.y = 0.125;
+    this.oHead.add(brim);
+    this.hat = hat;
 
     const maskMat = new THREE.MeshStandardMaterial({ color: 0xfff9ee, roughness: 0.28, metalness: 0.05, emissive: 0x1a1310, emissiveIntensity: 0.35 });
     const mask = new THREE.Mesh(new THREE.SphereGeometry(0.172, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.6), maskMat);
@@ -659,6 +670,11 @@ export class World {
     this.titleMode = false;
     if (def) {
       this.baseCamLook.set(0, 1.66, -3.75);
+      if (def.rim && this.clothMat) {
+        this.clothMat.uniforms.uRim.value.setHex(def.rim);
+        this.clothDeepMat.uniforms.uRim.value.setHex(def.rim);
+        this.clothDeepMat.uniforms.uRim.value.multiplyScalar(0.62);
+      }
     }
     this.pose('idle');
   }
