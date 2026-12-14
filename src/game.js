@@ -1,7 +1,7 @@
 // Cadenza — the duel: judgment, chain, composure, and the run around them.
-import { SFX } from './audio.js';
-import { STAGES, LEAD, encoreStage } from './data.js';
-import { roman } from './ui.js';
+import { SFX } from './audio.js?v=20';
+import { STAGES, LEAD, encoreStage } from './data.js?v=20';
+import { roman } from './ui.js?v=20';
 
 const W_PERFECT = 0.058;
 const W_GOOD = 0.135;

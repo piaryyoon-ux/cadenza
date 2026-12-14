@@ -1,6 +1,6 @@
 // Cadenza — the pavilion, the duelists, the light. All geometry is generated here.
 import * as THREE from 'three';
-import { SFX } from './audio.js';
+import { SFX } from './audio.js?v=20';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
