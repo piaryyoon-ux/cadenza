@@ -1,6 +1,6 @@
 // Cadenza — the pavilion, the duelists, the light. All geometry is generated here.
 import * as THREE from 'three';
-import { SFX } from './audio.js?v=23';
+import { SFX } from './audio.js?v=24';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -302,7 +302,7 @@ export class World {
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false,
     }));
     moon.scale.set(30, 30, 1);
-    moon.position.set(-9, 12, -66);
+    moon.position.set(-11, 16, -70);
     this.scene.add(moon);
     this.moon = moon;
 
@@ -310,7 +310,7 @@ export class World {
       new THREE.CircleGeometry(3.5, 64),
       new THREE.MeshBasicMaterial({ color: 0xf6f8ff, fog: false })
     );
-    disc.position.set(-9, 12, -66.5);
+    disc.position.set(-11, 16, -70.5);
     this.scene.add(disc);
     this.moonDisc = disc;
 
@@ -577,7 +577,7 @@ export class World {
     this.hand = new THREE.Group();
     cam.add(this.hand);
 
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe6eefc, roughness: 0.18, metalness: 0.95, emissive: 0x44557f, emissiveIntensity: 1.1 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe6eefc, roughness: 0.18, metalness: 0.9, emissive: 0x8fa8e0, emissiveIntensity: 1.25 });
     const blade = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.95, 0.011), steelMat);
     blade.position.y = 0.6;
     this.hand.add(blade);
@@ -600,7 +600,7 @@ export class World {
     sleeve.rotation.z = -0.14;
     this.hand.add(sleeve);
 
-    this.handBase = { pos: new THREE.Vector3(0.4, -0.46, -0.6), rot: new THREE.Euler(0.5, -0.46, 0.72) };
+    this.handBase = { pos: new THREE.Vector3(0.46, -0.36, -0.55), rot: new THREE.Euler(0.5, -0.46, 0.72) };
     this.hand.scale.setScalar(0.5);
     this.hand.position.copy(this.handBase.pos);
     this.hand.rotation.copy(this.handBase.rot);
