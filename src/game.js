@@ -450,6 +450,7 @@ export class Game {
   // ---------------------------------------------------------------- loop
   update(dt) {
     this.processEvents();
+    if (this.auto) this.autoAnswer();
     const d = this.duel;
     if (this.state === 'duel' && d) {
       // hold-to-guard
@@ -468,6 +469,16 @@ export class Game {
       this.ui.setHp(d.hp / d.maxHp);
     }
     this.ui.update(dt);
+  }
+
+  // ---------------------------------------------------------------- self test
+  autoAnswer() {
+    if (this.state !== 'duel' || this.finishing) return;
+    const t = this.judgeTime();
+    for (const rec of this.pending) {
+      if (rec.result) continue;
+      if (Math.abs(t - rec.t) < 0.02) { this.lastAuto = rec.t; this.tap(); return; }
+    }
   }
 
   // ---------------------------------------------------------------- pause

@@ -132,6 +132,12 @@ function boot0() {
   game = new Game({ world, ui, platform });
   window.__cadenza.game = game;
   window.__cadenza.world = world;
+  // temporary self-test harness (removed before release)
+  try {
+    const q = new URLSearchParams(location.search);
+    window.__cadenza.game.auto = q.get('selftest') === '1';
+    if (q.get('stage')) window.__cadenza.startAt = Number(q.get('stage'));
+  } catch (e) { /* ignore */ }
 
   // settings → UI controls
   const volEl = document.getElementById('set-volume');
