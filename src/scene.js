@@ -76,8 +76,8 @@ function floorTexture() {
   g.fillStyle = '#0b0f19';
   g.fillRect(0, 0, s, s);
   const grd = g.createRadialGradient(s / 2, s / 2, 40, s / 2, s / 2, s / 2);
-  grd.addColorStop(0, 'rgba(54,68,110,0.55)');
-  grd.addColorStop(0.55, 'rgba(22,29,48,0.35)');
+  grd.addColorStop(0, 'rgba(38,50,86,0.32)');
+  grd.addColorStop(0.55, 'rgba(18,24,42,0.22)');
   grd.addColorStop(1, 'rgba(6,8,14,0)');
   g.fillStyle = grd;
   g.fillRect(0, 0, s, s);
@@ -104,12 +104,13 @@ function floorTexture() {
 }
 
 // Cloth reads as a silhouette with a lit edge: cheaper and more graphic than real lights.
-function rimMaterial(base, rim, power = 2.2) {
+function rimMaterial(base, rim, power = 1.7, boost = 1.6) {
   return new THREE.ShaderMaterial({
     uniforms: {
       uBase: { value: new THREE.Color(base) },
       uRim: { value: new THREE.Color(rim) },
       uPower: { value: power },
+      uBoost: { value: boost },
     },
     vertexShader: `
       varying vec3 vN; varying vec3 vP;
@@ -120,13 +121,13 @@ function rimMaterial(base, rim, power = 2.2) {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
-      uniform vec3 uBase; uniform vec3 uRim; uniform float uPower;
+      uniform vec3 uBase; uniform vec3 uRim; uniform float uPower; uniform float uBoost;
       varying vec3 vN; varying vec3 vP;
       void main(){
         vec3 n = normalize(vN);
         vec3 v = normalize(-vP);
         float f = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), uPower);
-        gl_FragColor = vec4(uBase + uRim * f, 1.0);
+        gl_FragColor = vec4(uBase + uRim * f * uBoost, 1.0);
       }`,
   });
 }
@@ -264,25 +265,25 @@ export class World {
 
     // warm pool of light where the duel happens
     const pool = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: radialTexture('rgba(255,176,110,0.30)', 'rgba(255,120,40,0)', 128, 0.1),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85,
+      map: radialTexture('rgba(255,176,110,0.18)', 'rgba(255,120,40,0)', 128, 0.1),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.6,
     }));
     pool.scale.set(13, 9, 1);
     pool.position.set(0, 0.06, -3.2);
     pool.material.rotation = 0;
     this.scene.add(pool);
 
-    // beat rings on the floor
+    // beat rings: they breathe out from the duelist's feet, not from the camera
     this.rings = [];
     for (let i = 0; i < 3; i++) {
-      const g = new THREE.RingGeometry(0.972, 1.0, 96);
+      const g = new THREE.RingGeometry(0.955, 1.0, 72);
       const m = new THREE.MeshBasicMaterial({
         color: 0x7f92ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide, depthWrite: false,
       });
       const r = new THREE.Mesh(g, m);
       r.rotation.x = -Math.PI / 2;
-      r.position.y = 0.014 + i * 0.002;
+      r.position.set(0, 0.014 + i * 0.002, -3.75);
       r.userData = { pulse: 0, strength: 1 };
       this.scene.add(r);
       this.rings.push(r);
@@ -369,8 +370,8 @@ export class World {
     const mkLantern = (x, y, z, s = 1) => {
       const g = new THREE.Group();
       const body = new THREE.Mesh(
-        new THREE.SphereGeometry(0.2 * s, 16, 12),
-        new THREE.MeshBasicMaterial({ color: 0xffd0a0 })
+        new THREE.SphereGeometry(0.13 * s, 14, 10),
+        new THREE.MeshBasicMaterial({ color: 0xffb070 })
       );
       body.scale.y = 1.3;
       g.add(body);
@@ -424,8 +425,8 @@ export class World {
     this.oRoot = new THREE.Group();
     o.add(this.oRoot);
 
-    const cloth = rimMaterial(0x05070f, 0x46579a, 2.1);
-    const clothDeep = rimMaterial(0x03040a, 0x2b3766, 2.6);
+    const cloth = rimMaterial(0x080c18, 0x8fa4ff, 1.5, 1.5);
+    const clothDeep = rimMaterial(0x05070f, 0x5566b8, 1.8, 1.4);
 
     const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.22, 1.72, 24, 1, true), cloth);
     robe.position.y = 0.86;
@@ -459,7 +460,7 @@ export class World {
     head.scale.set(1, 1.1, 0.95);
     this.oHead.add(head);
 
-    const maskMat = new THREE.MeshStandardMaterial({ color: 0xf4eee2, roughness: 0.32, metalness: 0.05, emissive: 0x3a2b1c, emissiveIntensity: 0.55 });
+    const maskMat = new THREE.MeshStandardMaterial({ color: 0xfff9ee, roughness: 0.28, metalness: 0.05, emissive: 0x1a1310, emissiveIntensity: 0.35 });
     const mask = new THREE.Mesh(new THREE.SphereGeometry(0.172, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.6), maskMat);
     mask.scale.set(1, 1.24, 0.72);
     mask.position.set(0, 0.015, 0.105);
@@ -585,7 +586,7 @@ export class World {
     sleeve.rotation.z = -0.14;
     this.hand.add(sleeve);
 
-    this.handBase = { pos: new THREE.Vector3(0.42, -0.7, -0.8), rot: new THREE.Euler(0.32, -0.5, 0.6) };
+    this.handBase = { pos: new THREE.Vector3(0.34, -0.44, -0.62), rot: new THREE.Euler(0.5, -0.52, 0.72) };
     this.hand.position.copy(this.handBase.pos);
     this.hand.rotation.copy(this.handBase.rot);
 
@@ -713,9 +714,9 @@ export class World {
   }
 
   impactPoint(dir) {
-    const x = dir === 'left' ? -0.72 : dir === 'over' ? 0 : 0.72;
-    const y = dir === 'over' ? 1.95 : 1.4;
-    const v = new THREE.Vector3(x, y - this.camera.position.y, -1.4);
+    const x = dir === 'left' ? -0.66 : dir === 'over' ? 0 : 0.66;
+    const y = dir === 'over' ? 1.9 : 1.42;
+    const v = new THREE.Vector3(x, y - this.camera.position.y, -1.65);
     v.applyQuaternion(this.camera.quaternion);
     return v.add(this.camera.position);
   }
@@ -808,10 +809,10 @@ export class World {
         this.tele.visible = false;
         this.teleInner.visible = false;
       } else {
-        const shrink = 2.9 - 2.46 * ease(p);
+        const shrink = 0.95 - 0.76 * ease(p);
         this.tele.scale.setScalar(shrink);
-        this.teleInner.scale.setScalar(shrink * 0.6);
-        this.tele.material.opacity = 0.18 + 0.52 * p;
+        this.teleInner.scale.setScalar(shrink * 0.55);
+        this.tele.material.opacity = 0.2 + 0.55 * p;
         this.teleInner.material.opacity = 0.45 + 0.55 * p;
         this.tele.rotation.z += dt * (this.teleKind === 'crimson' ? 3.2 : 1.2);
         this.teleInner.rotation.z -= dt * 2.4;
@@ -878,8 +879,8 @@ export class World {
       if (!r.userData.pulse) { r.material.opacity = Math.max(0, r.material.opacity - dt * 1.4); return; }
       r.userData.pulse = Math.max(0, r.userData.pulse - dt * 0.85);
       const p = 1 - r.userData.pulse;
-      r.scale.setScalar(0.32 + p * 7.6);
-      r.material.opacity = r.userData.pulse * (r.userData.strength > 1 ? 0.5 : 0.32);
+      r.scale.setScalar(0.3 + p * 2.5);
+      r.material.opacity = r.userData.pulse * (r.userData.strength > 1 ? 0.34 : 0.2);
     });
 
     const ep = this.embers.geometry.attributes.position;

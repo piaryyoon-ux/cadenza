@@ -148,11 +148,11 @@ export class UI {
 
   judge(text, bad = false) {
     const el = $('hud-judge');
+    if (!text) { el.classList.remove('on'); return; }
     el.textContent = text;
     el.classList.toggle('bad', bad);
     el.classList.add('on');
-    this.judgeTimer = 0.75;
-    $('center-hud').classList.add('on');
+    this.judgeTimer = 0.8;
   }
 
   flash(color = 'white', power = 0.35) {
