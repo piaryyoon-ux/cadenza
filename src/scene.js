@@ -371,7 +371,7 @@ export class World {
       const g = new THREE.Group();
       const body = new THREE.Mesh(
         new THREE.SphereGeometry(0.13 * s, 14, 10),
-        new THREE.MeshBasicMaterial({ color: 0xffb070 })
+        new THREE.MeshBasicMaterial({ color: 0xff8a3c })
       );
       body.scale.y = 1.3;
       g.add(body);
@@ -425,18 +425,18 @@ export class World {
     this.oRoot = new THREE.Group();
     o.add(this.oRoot);
 
-    const cloth = rimMaterial(0x080c18, 0x8fa4ff, 1.5, 1.5);
-    const clothDeep = rimMaterial(0x05070f, 0x5566b8, 1.8, 1.4);
+    const cloth = rimMaterial(0x0a0e1a, 0x6f80c8, 1.9, 0.85);
+    const clothDeep = rimMaterial(0x060811, 0x445390, 2.2, 0.8);
     this.clothMat = cloth;
     this.clothDeepMat = clothDeep;
 
-    const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.22, 1.72, 24, 1, true), cloth);
+    const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.56, 1.72, 24, 1, true), cloth);
     robe.position.y = 0.86;
     this.oRoot.add(robe);
 
     // a second, wider skirt to break the cone silhouette
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.5, 0.5, 24, 1, true), clothDeep);
-    skirt.position.y = 0.25;
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.78, 0.46, 24, 1, true), clothDeep);
+    skirt.position.y = 0.23;
     this.oRoot.add(skirt);
 
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.4, 0.42, 20), cloth);
@@ -575,11 +575,11 @@ export class World {
     cam.add(this.hand);
 
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xe6eefc, roughness: 0.18, metalness: 0.95, emissive: 0x44557f, emissiveIntensity: 1.1 });
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.15, 0.011), steelMat);
-    blade.position.y = 0.7;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.95, 0.011), steelMat);
+    blade.position.y = 0.6;
     this.hand.add(blade);
-    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.006, 1.15, 0.015), new THREE.MeshBasicMaterial({ color: 0xeaf4ff }));
-    edge.position.set(0.015, 0.7, 0);
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.95, 0.015), new THREE.MeshBasicMaterial({ color: 0xeaf4ff }));
+    edge.position.set(0.015, 0.6, 0);
     this.hand.add(edge);
     this.playerEdge = edge;
 
@@ -597,7 +597,7 @@ export class World {
     sleeve.rotation.z = -0.14;
     this.hand.add(sleeve);
 
-    this.handBase = { pos: new THREE.Vector3(0.34, -0.44, -0.62), rot: new THREE.Euler(0.5, -0.52, 0.72) };
+    this.handBase = { pos: new THREE.Vector3(0.52, -0.5, -1.0), rot: new THREE.Euler(0.42, -0.5, 0.62) };
     this.hand.position.copy(this.handBase.pos);
     this.hand.rotation.copy(this.handBase.rot);
 
