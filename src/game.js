@@ -1,7 +1,7 @@
 // Cadenza — the duel: judgment, chain, composure, and the run around them.
-import { SFX } from './audio.js?v=26';
-import { STAGES, LEAD, encoreStage } from './data.js?v=26';
-import { roman } from './ui.js?v=26';
+import { SFX } from './audio.js?v=27';
+import { STAGES, LEAD, encoreStage } from './data.js?v=27';
+import { roman } from './ui.js?v=27';
 
 const W_PERFECT = 0.058;
 const W_GOOD = 0.135;
@@ -125,7 +125,7 @@ export class Game {
     this.ui.setStamina(MAX_STAMINA, MAX_STAMINA);
     this.ui.setScore(this.run.score);
     this.ui.clearBoard(this.ui.boardEl);
-    this.ui.judge(`Bow`, false);
+    this.ui.judge(`Bow`, false, 2400);
     this.ui.tip('');
     if (!this.encore && this.run.index === 0) {
       this.ui.tip('Tap as the ring closes  ·  hold to guard  ·  shift to step back', 11000);
@@ -156,12 +156,12 @@ export class Game {
       if (this.pattern2) { this.buildSchedule(this.pattern2); this.pattern2 = null; }
     }
     const sch = this.schedule;
-    const resolveLive = (st) => !(this.pass === 0 && st.pos < 16) && !this.finishing;
+    const resolveLive = (st) => !(this.pass === 0 && st.pos < 32) && !this.finishing;
 
     for (const st of sch.announces[ls]) {
       const wrap = ls > st.pos ? 1 : 0;
       const targetPass = this.pass + wrap;
-      if ((targetPass === 0 && st.pos < 16) || this.finishing) continue;
+      if ((targetPass === 0 && st.pos < 32) || this.finishing) continue;
       const strikeTime = time + st.lead * SFX.stepDuration;
       this.pushEvent({ at: time, type: 'announce', strike: st, strikeTime });
     }

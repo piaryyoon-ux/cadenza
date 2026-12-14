@@ -146,13 +146,13 @@ export class UI {
     this.comboTimer = 1.6;
   }
 
-  judge(text, bad = false) {
+  judge(text, bad = false, ms = 0) {
     const el = $('hud-judge');
     if (!text) { el.classList.remove('on'); return; }
     el.textContent = text;
     el.classList.toggle('bad', bad);
     el.classList.add('on');
-    this.judgeTimer = 0.8;
+    this.judgeTimer = ms > 0 ? ms / 1000 : 0.8;
   }
 
   tip(text, ms = 0) {
