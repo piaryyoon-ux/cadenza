@@ -1,9 +1,9 @@
 // Cadenza — bootstrap, input, and the frame loop.
-import { SFX } from './audio.js?v=20';
-import { World } from './scene.js?v=20';
-import { UI } from './ui.js?v=20';
-import { Game } from './game.js?v=20';
-import { Platform } from './sdk.js?v=20';
+import { SFX } from './audio.js?v=21';
+import { World } from './scene.js?v=21';
+import { UI } from './ui.js?v=21';
+import { Game } from './game.js?v=21';
+import { Platform } from './sdk.js?v=21';
 
 const BEST_KEY = 'cadenza.best.v1';
 const SET_KEY = 'cadenza.settings.v1';

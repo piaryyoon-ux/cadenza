@@ -1,6 +1,6 @@
 // Cadenza — the pavilion, the duelists, the light. All geometry is generated here.
 import * as THREE from 'three';
-import { SFX } from './audio.js?v=20';
+import { SFX } from './audio.js?v=21';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -73,7 +73,7 @@ function floorTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = s;
   const g = c.getContext('2d');
-  g.fillStyle = '#0b0f19';
+  g.fillStyle = '#070a11';
   g.fillRect(0, 0, s, s);
   const grd = g.createRadialGradient(s / 2, s / 2, 40, s / 2, s / 2, s / 2);
   grd.addColorStop(0, 'rgba(38,50,86,0.32)');
@@ -227,18 +227,25 @@ export class World {
 
   // ---------------------------------------------------------------- build
   _buildLights() {
-    this.hemi = new THREE.HemisphereLight(0x9fb4ff, 0x0b0f18, 0.5);
+    this.hemi = new THREE.HemisphereLight(0x8fa8ff, 0x05070c, 0.22);
     this.scene.add(this.hemi);
 
-    this.moonLight = new THREE.DirectionalLight(0xcfe0ff, 1.35);
+    this.moonLight = new THREE.DirectionalLight(0xc8dbff, 1.1);
     this.moonLight.position.set(-8, 16, -20);
     this.scene.add(this.moonLight);
 
-    this.lanternLight = new THREE.PointLight(0xffa85c, 10, 14, 2.2);
+    // a warm key from above the duel: it makes the floor pool and lifts the mask
+    this.key = new THREE.SpotLight(0xffb070, 26, 16, 0.62, 0.75, 1.6);
+    this.key.position.set(0.6, 6.4, -1.2);
+    this.key.target.position.set(0, 1.4, -3.6);
+    this.scene.add(this.key);
+    this.scene.add(this.key.target);
+
+    this.lanternLight = new THREE.PointLight(0xffa85c, 6, 12, 2.2);
     this.lanternLight.position.set(2.2, 2.5, -2.6);
     this.scene.add(this.lanternLight);
 
-    this.lanternLight2 = new THREE.PointLight(0xff8a3a, 5, 11, 2.2);
+    this.lanternLight2 = new THREE.PointLight(0xff8a3a, 3.5, 10, 2.2);
     this.lanternLight2.position.set(-2.8, 2.2, -1.8);
     this.scene.add(this.lanternLight2);
   }
@@ -266,7 +273,7 @@ export class World {
     // warm pool of light where the duel happens
     const pool = new THREE.Sprite(new THREE.SpriteMaterial({
       map: radialTexture('rgba(255,176,110,0.18)', 'rgba(255,120,40,0)', 128, 0.1),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.6,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.4,
     }));
     pool.scale.set(13, 9, 1);
     pool.position.set(0, 0.06, -3.2);
@@ -325,7 +332,7 @@ export class World {
     this.scene.add(this.stars);
 
     // pines
-    const treeMat = rimMaterial(0x02030a, 0x121a30, 1.9, 0.9);
+    const treeMat = rimMaterial(0x010206, 0x0b1020, 2.2, 0.6);
     const mkPine = (x, z, h, s) => {
       const g = new THREE.Group();
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09 * s, 0.16 * s, h * 0.42, 6), treeMat);
@@ -448,9 +455,9 @@ export class World {
     this.oRoot.add(shl);
 
     // sash
-    const sash = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 8, 24), new THREE.MeshBasicMaterial({ color: 0x6b3a2a }));
+    const sash = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 8, 24), new THREE.MeshStandardMaterial({ color: 0x7a2f1c, roughness: 0.7, emissive: 0x2a0c05, emissiveIntensity: 0.6 }));
     sash.rotation.x = Math.PI / 2;
-    sash.position.y = 1.22;
+    sash.position.y = 1.2;
     sash.scale.set(1, 0.8, 1);
     this.oRoot.add(sash);
 
@@ -463,11 +470,11 @@ export class World {
     this.oHead.add(head);
 
     // the traveller's hat: the silhouette everyone remembers
-    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.24, 26, 1, true), clothDeep);
-    hat.position.y = 0.26;
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.44, 0.22, 26, 1, true), clothDeep);
+    hat.position.y = 0.32;
     this.oHead.add(hat);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.52, 0.026, 26), clothDeep);
-    brim.position.y = 0.125;
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.46, 0.026, 26), clothDeep);
+    brim.position.y = 0.2;
     this.oHead.add(brim);
     this.hat = hat;
 
