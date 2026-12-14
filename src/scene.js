@@ -294,8 +294,8 @@ export class World {
       map: radialTexture('rgba(210,225,255,0.85)', 'rgba(120,150,255,0)', 256, 0.05),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false,
     }));
-    moon.scale.set(34, 34, 1);
-    moon.position.set(-9, 12.5, -70);
+    moon.scale.set(30, 30, 1);
+    moon.position.set(-8, 10.5, -62);
     this.scene.add(moon);
     this.moon = moon;
 
@@ -303,7 +303,7 @@ export class World {
       new THREE.CircleGeometry(3.5, 64),
       new THREE.MeshBasicMaterial({ color: 0xf6f8ff, fog: false })
     );
-    disc.position.set(-9, 12.5, -70.5);
+    disc.position.set(-8, 10.5, -62.5);
     this.scene.add(disc);
     this.moonDisc = disc;
 
@@ -325,7 +325,7 @@ export class World {
     this.scene.add(this.stars);
 
     // pines
-    const treeMat = rimMaterial(0x02030a, 0x1b2646, 1.4);
+    const treeMat = rimMaterial(0x02030a, 0x121a30, 1.9, 0.9);
     const mkPine = (x, z, h, s) => {
       const g = new THREE.Group();
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09 * s, 0.16 * s, h * 0.42, 6), treeMat);
@@ -435,8 +435,8 @@ export class World {
     this.oRoot.add(robe);
 
     // a second, wider skirt to break the cone silhouette
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.78, 0.46, 24, 1, true), clothDeep);
-    skirt.position.y = 0.23;
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.62, 0.62, 24, 1, true), clothDeep);
+    skirt.position.y = 0.31;
     this.oRoot.add(skirt);
 
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.4, 0.42, 20), cloth);
@@ -463,7 +463,7 @@ export class World {
     this.oHead.add(head);
 
     // the traveller's hat: the silhouette everyone remembers
-    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.24, 26, 1, true), cloth);
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.24, 26, 1, true), clothDeep);
     hat.position.y = 0.26;
     this.oHead.add(hat);
     const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.52, 0.026, 26), clothDeep);
@@ -471,7 +471,7 @@ export class World {
     this.oHead.add(brim);
     this.hat = hat;
 
-    const maskMat = new THREE.MeshStandardMaterial({ color: 0xfff9ee, roughness: 0.28, metalness: 0.05, emissive: 0x1a1310, emissiveIntensity: 0.35 });
+    const maskMat = new THREE.MeshStandardMaterial({ color: 0xf7efdf, roughness: 0.34, metalness: 0.04, emissive: 0x120e0a, emissiveIntensity: 0.3 });
     const mask = new THREE.Mesh(new THREE.SphereGeometry(0.172, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.6), maskMat);
     mask.scale.set(1, 1.24, 0.72);
     mask.position.set(0, 0.015, 0.105);
@@ -597,7 +597,8 @@ export class World {
     sleeve.rotation.z = -0.14;
     this.hand.add(sleeve);
 
-    this.handBase = { pos: new THREE.Vector3(0.52, -0.5, -1.0), rot: new THREE.Euler(0.42, -0.5, 0.62) };
+    this.handBase = { pos: new THREE.Vector3(0.42, -0.5, -0.64), rot: new THREE.Euler(0.5, -0.46, 0.72) };
+    this.hand.scale.setScalar(0.36);
     this.hand.position.copy(this.handBase.pos);
     this.hand.rotation.copy(this.handBase.rot);
 
