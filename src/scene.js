@@ -1,6 +1,6 @@
 // Cadenza — the pavilion, the duelists, the light. All geometry is generated here.
 import * as THREE from 'three';
-import { SFX } from './audio.js?v=24';
+import { SFX } from './audio.js?v=25';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -600,8 +600,8 @@ export class World {
     sleeve.rotation.z = -0.14;
     this.hand.add(sleeve);
 
-    this.handBase = { pos: new THREE.Vector3(0.46, -0.36, -0.55), rot: new THREE.Euler(0.5, -0.46, 0.72) };
-    this.hand.scale.setScalar(0.5);
+    this.handBase = { pos: new THREE.Vector3(0.5, -0.42, -0.56), rot: new THREE.Euler(0.5, -0.46, 0.72) };
+    this.hand.scale.setScalar(0.28);
     this.hand.position.copy(this.handBase.pos);
     this.hand.rotation.copy(this.handBase.rot);
 
