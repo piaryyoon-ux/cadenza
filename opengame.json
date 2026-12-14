@@ -1,0 +1,30 @@
+{
+  "title": "Cadenza: Duel at Midnight",
+  "tagline": "You never strike. Every blow you catch returns to its owner.",
+  "description": "A first-person parry duel in a moonlit pavilion. Five masked duelists keep the night's time: read the closing ring, answer each blow on the beat, and send its weight back. You carry no attack — only a chain, which grows every perfect answer and breaks the moment you flinch. Guard, step back from crimson strikes, learn when a duelist is lying to you, and climb from the Bell Keeper to Moon's Own. Every note of the score, every lantern, every mask is generated at runtime.",
+  "genre": "fighting",
+  "kind": "game",
+  "controls": ["keyboard", "mouse"],
+  "players": "single",
+  "build": {
+    "output": "."
+  },
+  "leaderboards": [
+    {
+      "key": "score",
+      "order": "desc",
+      "label": "Score",
+      "min": 0,
+      "max": 2000000
+    }
+  ],
+  "achievements": [
+    { "id": "first_parry", "title": "First Answer", "description": "Land a perfect parry." },
+    { "id": "first_duel", "title": "The First Bell", "description": "Clear your first duel." },
+    { "id": "chain_20", "title": "Twenty Voices", "description": "Reach a chain of 20 perfect answers." },
+    { "id": "no_ember_lost", "title": "Untouched", "description": "Clear a duel without losing an ember." },
+    { "id": "all_five", "title": "The Pavilion Is Empty", "description": "Clear all five duelists." },
+    { "id": "encore_5", "title": "Deeper", "description": "Reach the fifth wave of the Encore." }
+  ],
+  "sdk": "^0.5"
+}

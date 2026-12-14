@@ -1,0 +1,7 @@
+# project files that are not part of the game players download
+README.md
+LICENSE
+.gitignore
+.opengameignore
+tools/
+*.md
